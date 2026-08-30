@@ -42,13 +42,16 @@ var qcomplexity = R.random_int(1,10);
 if(new URLSearchParams(window.location.search).get('d')){qcomplexity = new URLSearchParams(window.location.search).get('d')}; //size
 qcomplexity=qcomplexity*25
 
+var qaspect = "4:5";
+if(new URLSearchParams(window.location.search).get('aspect')){qaspect = new URLSearchParams(window.location.search).get('aspect')}; //aspect ratio
+
 var qorientation =R.random_int(0,2) < 1 ? "portrait" : "landscape";
 var qframecolor = R.random_int(0,3) < 1 ? "White" : R.random_int(1,3) < 2 ? "Mocha" : "Random";
 var qoriginx = R.random_int(100,900);
 var qoriginy = R.random_int(100,900);
 var qlinethickness = R.random_int(6,14);console.log(qlinethickness)
 var qmatwidth = R.random_int(50,100);
-var qaspectratio = "4:5";
+
 
 
 definitions = [
@@ -67,7 +70,7 @@ definitions = [
         id: "aspectratio",
         name: "Aspect ratio",
         type: "select",
-        default: qaspectratio,
+        default: qaspect,
         options: {options: ["1:1","circle","4:5"]},
         //options: {options: ["circle","1:1", "2:5","3:5","4:5","54:86","296:420"]},
     },
